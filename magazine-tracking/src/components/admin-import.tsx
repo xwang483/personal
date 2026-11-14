@@ -342,7 +342,7 @@ export function AdminImport() {
           id="shipment-query"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="单号、订单号或完整手机号"
+          placeholder="单号或订单号…"
           className="store-input h-11 bg-white px-3 text-base"
         />
         <div className="actions">

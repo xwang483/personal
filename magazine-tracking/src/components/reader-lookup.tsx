@@ -219,7 +219,7 @@ export function ReaderLookup() {
             autoCorrect="off"
             spellCheck={false}
             maxLength={24}
-            placeholder="请输入完整手机号"
+            placeholder="例如 13800001111…"
             readOnly={step === "code"}
             aria-invalid={status === "invalid"}
             aria-describedby={status === "invalid" ? "phone-error" : "phone-hint"}
@@ -241,7 +241,7 @@ export function ReaderLookup() {
                 inputMode="numeric"
                 autoComplete="one-time-code"
                 maxLength={6}
-                placeholder="6 位数字"
+                placeholder="6 位数字…"
                 className="store-input h-11 bg-white px-3 text-base md:text-base"
               />
             </>
@@ -253,7 +253,7 @@ export function ReaderLookup() {
           ) : null}
           <div className="actions">
             <Button type="submit" disabled={status === "loading"} className="store-btn h-11 w-full text-base">
-              {status === "loading" ? "请稍候" : step === "code" ? "验证并查询" : "获取验证码"}
+              {step === "code" ? "验证并查询" : "获取验证码"}
             </Button>
             {step === "code" ? (
               <Button type="button" variant="outline" className="store-btn mt-2 h-11 w-full" onClick={() => sendCode()}>
@@ -291,7 +291,7 @@ export function ReaderLookup() {
         {status === "results" ? (
           <>
             <div className="result-head">
-              <h2 className="serif text-lg">找到 {shipments.length} 条邮寄记录</h2>
+              <h2>找到 {shipments.length} 条邮寄记录</h2>
               <p className="fine">按寄出日期从新到旧</p>
             </div>
             <ul className="result-list">
