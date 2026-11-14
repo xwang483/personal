@@ -1,0 +1,88 @@
+---
+description: 刊邮网站和小程序的界面规范。改 magazine-tracking 的页面、样式或文案时先对照本规则。
+globs: magazine-tracking/src/**,magazine-tracking/miniprogram/**
+alwaysApply: false
+---
+
+# 刊邮界面规范
+
+品牌方向跟地理商城（store.dili360.com）一致：白底、橙金栏目标题、深红角标、正文用无衬线。不使用对方的标志、刊名或客服电话。颜色只从下面的 12 级 token 里取。组件里不写新的十六进制色。
+
+Radix 的每一级用途固定。本项目把中性色叫 `gray`，品牌橙叫 `orange`，价格品红只用于快递单号。
+
+| 级 | 用途 | gray | orange |
+| --- | --- | --- | --- |
+| 1 | 页面背景 | `#ffffff` | `#fff8ee` |
+| 2 | 轻微底 | `#f7f7f7` | `#fff1dc` |
+| 3 | 控件底 | `#f2f2f2` | `#ffe4c2` |
+| 4 | 悬停底 | `#ebebeb` | `#ffd7a3` |
+| 5 | 按下或选中底 | `#e4e4e4` | `#f7c27a` |
+| 6 | 弱分割线 | `#d6d6d6` | `#e8a84a` |
+| 7 | 控件边框、焦点环 | `#bdbdbd` | `#de8b21` |
+| 8 | 悬停边框 | `#8f8f8f` | `#c47a08` |
+| 9 | 实色底（栏目标题、主按钮） | `#6b6b6b` | `#de8b21` |
+| 10 | 实色底悬停 | `#4d4d4d` | `#c46e12` |
+| 11 | 次要文字 | `#333333` | `#8a4b08` |
+| 12 | 主要文字、角标深色 | `#1a1a1a` | `#732808` |
+
+另外两个实色，各只有一个用途。`--red-9: #c8161d` 只用于「刊邮」角标和错误文字。`--price-11: #e44087` 只用于快递单号。
+
+## 字号
+
+流式比例按 Utopia 的思路，在 320px 到 930px 之间插值。正文下限 16px，避免 iOS 聚焦输入框时放大页面。
+
+| token | 计算 | 用途 |
+| --- | --- | --- |
+| `--step--1` | `clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem)` | 页眉页脚的辅助字，不小于 14px |
+| `--step-0` | `clamp(1rem, 0.97rem + 0.15vw, 1.0625rem)` | 正文、输入框、按钮 |
+| `--step-1` | `clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem)` | 单号、区块标题 |
+| `--step-2` | `clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem)` | 页面里唯一的主标题 |
+
+行长不超过 66ch。正文行高 1.5。标题行高 1.3。段落、提示、单号都不加 `letter-spacing`。
+
+## 间距
+
+只用 4 的倍数：4、8、12、16、24、32、48。相邻区块的间距不小于 8px。
+
+## 热区与焦点
+
+可点的链接、按钮、输入框最小边长 44px（Apple HIG 的 44pt，也是 Vercel 指南的手机下限）。`touch-action: manipulation`。
+
+每个可聚焦元素有 `:focus-visible` 轮廓，2px，颜色 `--orange-12`，`outline-offset: 2px`。不用 `:focus` 把鼠标点击也画上环。轮廓不能被 `overflow: hidden` 裁掉。
+
+## 动效
+
+只有当运动说明「刚刚发生了什么」才加。时长 120ms（悬停）或 180ms（出现）。曲线 `cubic-bezier(0.2, 0, 0, 1)`。只过渡 `opacity`、`background-color`、`color`、`border-color`。禁止 `transition: all`。禁止超过 250ms，禁止弹跳和发光。`prefers-reduced-motion: reduce` 时把这些过渡收成 0.01ms。
+
+## 表单与文案
+
+- 输入框 `font-size` 不小于 16px。不禁粘贴。验证码用 `autocomplete="one-time-code"` 和 `inputmode="numeric"`。
+- 占位符以省略号 `…` 结尾，并给出例子，而不是三个句号。
+- 每个控件有可见的 `label`，点标签能聚焦控件。
+- 提交前按钮保持可点。请求进行中禁用按钮，但文案保持原来的动作，不改成「请稍候」。
+- 错误写在字段下面，并说明下一步。不只靠颜色。
+- 按钮和标题用简短的动作，不用「继续」。
+
+## 去 AI 味
+
+这些出现一次就算违规：
+
+- 页面底用米黄、米色或大面积奶油色。
+- 卡片套卡片。结果列表放在已经有边框的盒子里时，里面的条目只用分割线。
+- 提示或错误只靠左侧一条色带。
+- 「01」「02」这种编号小标题。
+- 多层渐变、外发光、阴影叠在阴影上。
+- 斜体衬线当装饰标题。
+- 正文拉字距。
+
+## 交付前自查
+
+在 `magazine-tracking/` 执行。有命中就要改，不能留例外在组件里。
+
+```bash
+rg -n "transition:\\s*all" src miniprogram
+rg -n "linear-gradient|letter-spacing" src/app/globals.css miniprogram
+rg -n "font-size:\\s*1[0-4]px" src/app/globals.css miniprogram --glob '!**/app.wxss'
+```
+
+第一条必须没有输出。第二条只允许出现在本规则引用的说明里，不能出现在样式表。第三条输入框和正文不能小于 16px。然后再看桌面和 390px：焦点环看得见，主按钮高度至少 44px，验证码流程和查询结果仍按原逻辑工作。
